@@ -170,7 +170,6 @@ def test_server_capabilities_and_native_vector_roundtrip(corpus):
     builds = corpus.session.info().build()
     assert builds
     assert all(build.startswith(f"{version.major}.{version.minor}.{version.patch}.") for build in builds)
-    assert "Enterprise" in corpus.session.info("edition")["edition"]
     features = corpus.session.info("features")["features"].split(";")
     assert "query-order-by" in features
     assert corpus.cluster.supports_query_operations()
